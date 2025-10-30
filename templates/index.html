@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Riddle Game</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <main class="container">
+        <h1>Riddle Game</h1>
+        <div class="score-display">Score: {{ score }}</div>
+        <section class="card">
+            <p class="prompt">{{ riddle.prompt }}</p>
+            {% if hint %}
+                <div class="hint">Hint: {{ hint }}</div>
+            {% endif %}
+            {% if feedback %}
+                <div class="feedback {{ feedback.status }}">
+                    <span>{{ feedback.message }}</span>
+                    <span class="score">Similarity score: {{ feedback.score }}%</span>
+                </div>
+            {% endif %}
+            <form method="post" class="answer-form">
+                <input type="text" name="answer" placeholder="Type your answer" required autofocus>
+                <button type="submit">Submit</button>
+            </form>
+            <div class="button-group">
+                <form method="post" class="hint-form">
+                    <input type="hidden" name="hint" value="1">
+                    <button type="submit" class="hint-btn">Get Hint</button>
+                </form>
+                <form method="post" class="skip-form">
+                    <input type="hidden" name="skip" value="1">
+                    <button type="submit" class="secondary">Skip to another riddle</button>
+                </form>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
